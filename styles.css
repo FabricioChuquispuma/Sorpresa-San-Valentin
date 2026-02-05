@@ -1,0 +1,243 @@
+:root {
+    --bg-color: #fcf6f5;
+    --green-dark: #2d6a4f;
+    --green-light: #d8f3dc;
+    --accent: #ffb7b2;
+    --text: #1b4332;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    background-color: var(--bg-color);
+    font-family: 'Montserrat', sans-serif;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: radial-gradient(#e6f7e9 10%, transparent 10%), radial-gradient(#e6f7e9 10%, transparent 10%);
+    background-position: 0 0, 25px 25px;
+    background-size: 50px 50px;
+}
+
+/* Decoración de borde (Plantas alrededor) */
+.garden-border {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.plant {
+    position: absolute;
+    font-size: 3rem;
+    opacity: 0.3;
+    animation: sway 3s infinite ease-in-out;
+}
+
+/* Posicionamiento manual de algunas plantas de fondo */
+.plant:nth-child(1) { top: 5%; left: 5%; animation-delay: 0s; }
+.plant:nth-child(2) { top: 10%; right: 10%; font-size: 4rem; animation-delay: 1s; }
+.plant:nth-child(3) { bottom: 5%; left: 10%; animation-delay: 2s; }
+.plant:nth-child(4) { bottom: 10%; right: 5%; animation-delay: 0.5s; }
+.plant:nth-child(5) { top: 50%; left: -20px; font-size: 5rem; }
+.plant:nth-child(6) { top: 50%; right: -20px; font-size: 5rem; }
+
+@keyframes sway {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+}
+
+/* Contenedor Principal */
+.main-container {
+    z-index: 10;
+    position: relative;
+    text-align: center;
+    width: 90%;
+    max-width: 500px;
+}
+
+.stage {
+    transition: all 0.5s ease;
+}
+
+.hidden {
+    display: none;
+    opacity: 0;
+}
+
+/* --- ESTILOS DEL JUEGO --- */
+#game-text {
+    font-family: 'Amatic SC', cursive;
+    font-size: 2.5rem;
+    color: var(--green-dark);
+}
+
+.pot-container {
+    position: relative;
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+.pot-img {
+    width: 120px;
+    z-index: 2;
+}
+
+.growth-area {
+    position: absolute;
+    bottom: 80px;
+    width: 200px;
+    height: 250px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    z-index: 1;
+    flex-wrap: wrap-reverse;
+}
+
+.growing-flower {
+    font-size: 0;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.growing-flower.bloomed {
+    font-size: 3rem;
+    margin: -5px;
+    filter: drop-shadow(0 5px 5px rgba(0,0,0,0.1));
+}
+
+.action-btn {
+    background: var(--green-dark);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    border-radius: 50px;
+    cursor: pointer;
+    margin-top: 20px;
+    font-family: 'Dancing Script', cursive;
+    font-weight: 700;
+    box-shadow: 0 5px 15px rgba(45, 106, 79, 0.3);
+    transition: transform 0.1s;
+}
+
+.action-btn:active {
+    transform: scale(0.95);
+}
+
+.progress-bar {
+    width: 100%;
+    height: 10px;
+    background: #e9ecef;
+    border-radius: 10px;
+    margin-top: 20px;
+    overflow: hidden;
+}
+
+#progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+    transition: width 0.3s ease;
+}
+
+/* --- ESTILOS DE LA TARJETA --- */
+.card {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+    border: 3px solid var(--accent);
+    animation: popUp 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+
+@keyframes popUp {
+    0% { transform: scale(0.5); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.photo-wrapper {
+    width: 180px;
+    height: 180px;
+    margin: 0 auto 15px;
+    position: relative;
+}
+
+.couple-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid var(--green-dark);
+}
+
+.photo-decor {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    font-size: 3rem;
+    background: white;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+}
+
+h1 {
+    font-family: 'Dancing Script', cursive;
+    color: var(--green-dark);
+    font-size: 3rem;
+    margin: 10px 0;
+}
+
+.big-question {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #d62828;
+}
+
+.btn-group {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 30px;
+    position: relative; /* Importante para el botón NO */
+}
+
+.btn-final {
+    padding: 12px 35px;
+    border: none;
+    border-radius: 15px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+}
+
+.yes {
+    background: #d62828;
+    color: white;
+    box-shadow: 0 10px 20px rgba(214, 40, 40, 0.3);
+    transition: transform 0.3s;
+}
+
+.yes:hover {
+    transform: scale(1.1);
+}
+
+/* El truco del botón No */
+.no {
+    background: #6c757d;
+    color: white;
+    transition: opacity 0.2s, transform 0.2s;
+}

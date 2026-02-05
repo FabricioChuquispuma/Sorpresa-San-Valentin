@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi Abogada y Jardinera 🌻</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Fuentes bonitas -->
+    <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Dancing+Script:wght@700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Fondo decorativo (Jardín estático) -->
+    <div class="garden-border">
+        <span class="plant">🌵</span><span class="plant">🌻</span><span class="plant">🌿</span>
+        <span class="plant">🌹</span><span class="plant">🪴</span><span class="plant">🌷</span>
+        <span class="plant">🌺</span><span class="plant">🍄</span><span class="plant">🌸</span>
+    </div>
+
+    <div class="main-container">
+        
+        <!-- FASE 1: El Minijuego -->
+        <div id="game-stage" class="stage">
+            <h2 id="game-text">Cultiva nuestro amor... 🌱</h2>
+            <div class="pot-container">
+                <div class="growth-area" id="growth-area">
+                    <!-- Aquí crecerán las plantas dinámicamente -->
+                </div>
+                <img src="https://cdn-icons-png.flaticon.com/512/3081/3081986.png" class="pot-img" alt="Maceta">
+            </div>
+            
+            <div class="controls">
+                <button id="water-btn" class="action-btn">
+                    💧 Regar Amor
+                </button>
+                <div class="progress-bar">
+                    <div id="progress-fill"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FASE 2: La Propuesta -->
+        <div id="proposal-stage" class="stage hidden">
+            <div class="card">
+                <div class="photo-wrapper">
+                    <!-- PON TU FOTO AQUÍ (asegúrate que se llame foto.jpg o cambia el nombre) -->
+                    <img src="foto.jpg" onerror="this.src='foto'" alt="Nosotros" class="couple-photo">
+                    <div class="photo-decor">🌻</div>
+                </div>
+                
+                <h1>Mi amorcito...</h1>
+                <p>Al igual que las flores y las plantas, mi amor por ti no deja de crecer.</p>
+                <p class="big-question">¿Quieres ser mi San Valentín?</p>
+
+                <div class="btn-group">
+                    <button id="btn-yes" class="btn-final yes">¡SÍ, ACEPTO! 🌹</button>
+                    <button id="btn-no" class="btn-final no">No</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Contenedor de efectos -->
+    <div id="bloom-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
